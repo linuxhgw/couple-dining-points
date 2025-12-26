@@ -1,0 +1,2993 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>情侣点餐积分小程序 - 原型图</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .phone-frame {
+            width: 375px;
+            height: 812px;
+            background: #fff;
+            border-radius: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .status-bar {
+            height: 44px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8a65 100%);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .page {
+            display: none;
+            height: calc(100% - 44px - 70px);
+            overflow-y: auto;
+            background: #f8f8f8;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .tab-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: #fff;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding-bottom: 10px;
+        }
+
+        .tab-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            color: #999;
+            font-size: 12px;
+        }
+
+        .tab-item.active {
+            color: #ff6b9d;
+        }
+
+        .tab-icon {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
+        /* 登录页 */
+        .login-page {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8a65 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-page::before {
+            content: '💕';
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            font-size: 30px;
+            opacity: 0.3;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .login-page::after {
+            content: '💖';
+            position: absolute;
+            bottom: 15%;
+            right: 10%;
+            font-size: 25px;
+            opacity: 0.3;
+            animation: float 4s ease-in-out infinite 1s;
+        }
+
+        .login-decoration {
+            position: absolute;
+            top: 20%;
+            right: 15%;
+            font-size: 35px;
+            opacity: 0.2;
+            animation: float 3.5s ease-in-out infinite 0.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .login-logo {
+            width: 140px;
+            height: 140px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 70px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            animation: pulse 2s ease-in-out infinite;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15); }
+            50% { transform: scale(1.05); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2); }
+        }
+
+        .login-title {
+            color: #fff;
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 18px 25px;
+            border: 2px solid transparent;
+            border-radius: 30px;
+            margin-bottom: 15px;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.95);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-input:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.8);
+            background: #fff;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .login-input::placeholder {
+            color: #999;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+            color: #ff6b9d;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .login-tips {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 13px;
+            margin-top: 25px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 首页 */
+        .home-header {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8a65 100%);
+            padding: 20px;
+            color: #fff;
+        }
+
+        .couple-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin: 0 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .heart {
+            font-size: 30px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .points-card {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .points-value {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .points-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            padding: 20px;
+        }
+
+        .action-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .action-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .action-label {
+            font-size: 12px;
+            color: #333;
+        }
+
+        .recent-activity {
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .activity-item {
+            background: #fff;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .activity-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-right: 12px;
+            color: #fff;
+        }
+
+        .activity-text h4 {
+            font-size: 14px;
+            margin-bottom: 3px;
+            color: #333;
+        }
+
+        .activity-text p {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .activity-points {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .activity-points.earn {
+            color: #07c160;
+        }
+
+        .activity-points.spend {
+            color: #ff6b9d;
+        }
+
+        /* 点餐页 */
+        .page-header {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8a65 100%);
+            padding: 15px 20px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .category-tabs {
+            display: flex;
+            background: #fff;
+            padding: 10px;
+            overflow-x: auto;
+            gap: 10px;
+        }
+
+        .category-tab {
+            padding: 8px 20px;
+            border-radius: 20px;
+            background: #f5f5f5;
+            color: #666;
+            font-size: 14px;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .category-tab.active {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8a65 100%);
+            color: #fff;
+        }
+
+        .food-list {
+            padding: 15px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .food-item {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+        }
+
+        .food-image {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+        }
+
+        .food-info {
+            padding: 12px;
+        }
+
+        .food-name {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .food-desc {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 8px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .food-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .food-price {
+            font-size: 14px;
+            color: #ff6b9d;
+            font-weight: bold;
+        }
+
+        .food-points {
+            font-size: 12px;
+            color: #07c160;
+        }
+
+        /* 积分记录页 */
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 15px;
+        }
+
+        .stat-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ff6b9d;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .filter-tabs {
+            display: flex;
+            background: #fff;
+            padding: 10px;
+            margin: 0 15px 15px;
+            border-radius: 10px;
+            gap: 10px;
+        }
+
+        .filter-tab {
+            flex: 1;
+            padding: 8px;
+            border-radius: 8px;
+            background: #f5f5f5;
+            color: #666;
+            font-size: 14px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .filter-tab.active {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8a65 100%);
+            color: #fff;
+        }
+
+        .records-list {
+            padding: 0 15px;
+        }
+
+        /* 积分兑换页 */
+        .exchange-list {
+            padding: 15px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .exchange-item {
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+        }
+
+        .exchange-image {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(135deg, #fecfef 0%, #ffecd2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+        }
+
+        .exchange-info {
+            padding: 12px;
+        }
+
+        .exchange-name {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #333;
+        }
+
+        .exchange-stock {
+            font-size: 12px;
+            color: #999;
+            margin-bottom: 8px;
+        }
+
+        .exchange-points {
+            font-size: 16px;
+            color: #ff6b9d;
+            font-weight: bold;
+        }
+
+        /* 个人中心页 */
+        .profile-header {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8a65 100%);
+            padding: 30px 20px;
+            color: #fff;
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin: 0 auto 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-name {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .profile-role {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .profile-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .profile-stat {
+            text-align: center;
+        }
+
+        .profile-stat-value {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .profile-stat-label {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .menu-list {
+            padding: 15px;
+        }
+
+        .menu-item {
+            background: #fff;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .menu-item-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .menu-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-right: 12px;
+            color: #fff;
+        }
+
+        .menu-text {
+            font-size: 14px;
+            color: #333;
+        }
+
+        .menu-arrow {
+            color: #ccc;
+            font-size: 14px;
+        }
+
+        /* 签到页 */
+        .checkin-page {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8a65 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .checkin-stats {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 15px;
+            color: #fff;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .checkin-stat {
+            text-align: center;
+        }
+
+        .checkin-stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .checkin-stat-label {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .shake-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 60px;
+        }
+
+        .shake-character {
+            font-size: 100px;
+            margin-bottom: 30px;
+            animation: idle 2s ease-in-out infinite;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .shake-character:hover {
+            transform: scale(1.1);
+        }
+
+        .shake-character.shaking {
+            animation: shake 0.5s ease-in-out infinite;
+        }
+
+        @keyframes idle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: rotate(-5deg) translateY(0); }
+            25% { transform: rotate(5deg) translateY(-5px); }
+            50% { transform: rotate(-5deg) translateY(0); }
+            75% { transform: rotate(5deg) translateY(-5px); }
+        }
+
+        .checkin-tip {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+            margin-bottom: 40px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .checkin-btn {
+            padding: 15px 50px;
+            border: none;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #ff6b9d;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .checkin-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .checkin-btn:disabled {
+            background: rgba(255, 255, 255, 0.5);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .reward-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .reward-popup.show {
+            display: flex;
+        }
+
+        .reward-content {
+            background: #fff;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            max-width: 320px;
+            width: 100%;
+            animation: popupIn 0.5s ease-out;
+        }
+
+        @keyframes popupIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.5) translateY(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .reward-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: rewardBounce 0.6s ease-out;
+        }
+
+        @keyframes rewardBounce {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .reward-type {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 10px;
+        }
+
+        .reward-text {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .reward-subtext {
+            font-size: 14px;
+            color: #ff6b9d;
+            margin-bottom: 25px;
+        }
+
+        .reward-close {
+            padding: 12px 40px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8a65 100%);
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.3);
+        }
+
+        .reward-close:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 157, 0.4);
+        }
+
+        /* 纪念日页 */
+        .anniversary-list {
+            padding: 15px;
+        }
+
+        .anniversary-item {
+            background: #fff;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .anniversary-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .anniversary-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .anniversary-type {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            color: #fff;
+        }
+
+        .anniversary-type.important {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8a65 100%);
+        }
+
+        .anniversary-type.normal {
+            background: #ffecd2;
+            color: #ff8a65;
+        }
+
+        .anniversary-date {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .anniversary-countdown {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6b9d;
+        }
+
+        .add-btn {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8a65 100%);
+            color: #fff;
+            font-size: 30px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* 经期记录页 */
+        .period-calendar {
+            padding: 15px;
+        }
+
+        .period-stats {
+            background: #fff;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .period-stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .period-stat-item:last-child {
+            border-bottom: none;
+        }
+
+        .period-stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .period-stat-value {
+            font-size: 14px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .period-tips {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 15px;
+            padding: 15px;
+            margin: 0 15px 15px;
+        }
+
+        .period-tips-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #ff8a65;
+            margin-bottom: 10px;
+        }
+
+        .period-tips-content {
+            font-size: 14px;
+            color: #ff6b9d;
+            line-height: 1.6;
+        }
+
+        /* 经期日历样式 */
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+
+        .calendar-day-label {
+            text-align: center;
+            font-size: 12px;
+            color: #999;
+            padding: 8px;
+        }
+
+        .calendar-day {
+            text-align: center;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            background: #fff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .calendar-day.signed {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8a65 100%);
+            color: #fff;
+        }
+
+        .calendar-day.empty {
+            background: transparent;
+            box-shadow: none;
+        }
+
+        /* 心情摇一摇页 */
+        .shake-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            min-height: 100%;
+        }
+
+        .shake-title {
+            color: #ff6b9d;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .shake-subtitle {
+            color: #ff8a65;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .mood-section {
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        .mood-label {
+            color: #333;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .mood-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .mood-option {
+            padding: 15px 10px;
+            border-radius: 15px;
+            background: #fff;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .mood-option:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .mood-option.active {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8a65 100%);
+            color: #fff;
+        }
+
+        .mood-option-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .mood-option-text {
+            font-size: 12px;
+        }
+
+        .time-section {
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        .time-label {
+            color: #333;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .time-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .time-option {
+            padding: 12px 20px;
+            border-radius: 20px;
+            background: #fff;
+            color: #666;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .time-option:hover {
+            transform: translateY(-2px);
+        }
+
+        .time-option.active {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8a65 100%);
+            color: #fff;
+        }
+
+        .shake-btn {
+            padding: 15px 60px;
+            border: none;
+            border-radius: 30px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8a65 100%);
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 107, 157, 0.3);
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .shake-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 157, 0.4);
+        }
+
+        .shake-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .shake-result {
+            width: 100%;
+            display: none;
+        }
+
+        .shake-result.show {
+            display: block;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .result-mood {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .result-text {
+            color: #ff6b9d;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .result-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .result-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-right: 15px;
+        }
+
+        .result-card-info {
+            flex: 1;
+        }
+
+        .result-card-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .result-card-desc {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .result-card-tag {
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-size: 11px;
+            color: #fff;
+            margin-left: 10px;
+        }
+
+        .result-card-tag.breakfast {
+            background: #ff9a9e;
+        }
+
+        .result-card-tag.lunch {
+            background: #fecfef;
+        }
+
+        .result-card-tag.afternoon {
+            background: #ffecd2;
+        }
+
+        .result-card-tag.dinner {
+            background: #fcb69f;
+        }
+
+        .result-card-tag.latenight {
+            background: #667eea;
+        }
+
+        .shake-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: shake 0.5s ease-in-out infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-10deg); }
+            75% { transform: rotate(10deg); }
+        }
+
+        /* 页面导航 */
+        .page-nav {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #fff;
+            border-radius: 10px;
+            padding: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .page-nav-title {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .page-nav-section {
+            margin-bottom: 10px;
+        }
+
+        .page-nav-section-title {
+            font-size: 11px;
+            color: #999;
+            margin-bottom: 5px;
+            padding-left: 5px;
+        }
+
+        .page-nav-item {
+            padding: 5px 10px;
+            font-size: 12px;
+            color: #666;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-bottom: 3px;
+        }
+
+        .page-nav-item:hover {
+            background: #f5f5f5;
+        }
+
+        .page-nav-item.active {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8a65 100%);
+            color: #fff;
+        }
+
+        /* 管理页面通用样式 */
+        .manage-page {
+            background: #f8f8f8;
+        }
+
+        .manage-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 15px 20px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .manage-back {
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .manage-add {
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .manage-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 15px;
+        }
+
+        .manage-stat {
+            background: #fff;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .manage-stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .manage-stat-label {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .manage-list {
+            padding: 0 15px;
+        }
+
+        .manage-item {
+            background: #fff;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .manage-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .manage-item-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .manage-item-status {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            color: #fff;
+        }
+
+        .manage-item-status.active {
+            background: #07c160;
+        }
+
+        .manage-item-status.inactive {
+            background: #999;
+        }
+
+        .manage-item-detail {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .manage-item-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .manage-btn {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .manage-btn-edit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+        }
+
+        .manage-btn-delete {
+            background: #ff4d4f;
+            color: #fff;
+        }
+
+        .manage-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* 积分管理页 */
+        .points-manage-tabs {
+            display: flex;
+            background: #fff;
+            padding: 10px;
+            margin: 15px;
+            border-radius: 10px;
+            gap: 10px;
+        }
+
+        .points-manage-tab {
+            flex: 1;
+            padding: 8px;
+            border-radius: 8px;
+            background: #f5f5f5;
+            color: #666;
+            font-size: 14px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .points-manage-tab.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+        }
+
+        .points-manage-approval {
+            background: #fff;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .approval-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .approval-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .approval-points {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ff6b9d;
+        }
+
+        .approval-detail {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .approval-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .approval-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .approval-btn-approve {
+            background: #07c160;
+            color: #fff;
+        }
+
+        .approval-btn-reject {
+            background: #ff4d4f;
+            color: #fff;
+        }
+
+        /* 点餐管理页 */
+        .food-manage-item {
+            display: flex;
+            background: #fff;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .food-manage-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin-right: 15px;
+        }
+
+        .food-manage-info {
+            flex: 1;
+        }
+
+        .food-manage-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .food-manage-detail {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 3px;
+        }
+
+        .food-manage-stats {
+            display: flex;
+            gap: 15px;
+            margin-top: 8px;
+        }
+
+        .food-manage-stat {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .food-manage-stat-value {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        /* 纪念日管理页 */
+        .anniversary-manage-item {
+            background: #fff;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .anniversary-manage-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .anniversary-manage-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .anniversary-manage-date {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .anniversary-manage-countdown {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ff6b9d;
+            margin-bottom: 10px;
+        }
+
+        /* 经期管理页 */
+        .period-manage-item {
+            background: #fff;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .period-manage-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .period-manage-user {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .period-manage-cycle {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .period-manage-next {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ff6b9d;
+            margin-bottom: 10px;
+        }
+
+        /* 摇一摇管理页 */
+        .shake-manage-list {
+            padding: 15px;
+        }
+
+        .shake-manage-item {
+            background: #fff;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .shake-manage-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-right: 15px;
+        }
+
+        .shake-manage-info {
+            flex: 1;
+        }
+
+        .shake-manage-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .shake-manage-desc {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .manage-fab {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            font-size: 30px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .manage-fab:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="page-nav">
+        <div class="page-nav-title">页面导航</div>
+        <div class="page-nav-section">
+            <div class="page-nav-section-title">核心页面</div>
+            <div class="page-nav-item active" onclick="showPage('login')">登录页</div>
+            <div class="page-nav-item" onclick="showPage('home')">首页</div>
+            <div class="page-nav-item" onclick="showPage('order')">点餐页</div>
+            <div class="page-nav-item" onclick="showPage('points')">积分记录</div>
+            <div class="page-nav-item" onclick="showPage('exchange')">积分兑换</div>
+            <div class="page-nav-item" onclick="showPage('profile')">个人中心</div>
+        </div>
+        <div class="page-nav-section">
+            <div class="page-nav-section-title">特色功能</div>
+            <div class="page-nav-item" onclick="showPage('checkin')">签到页</div>
+            <div class="page-nav-item" onclick="showPage('anniversary')">纪念日</div>
+            <div class="page-nav-item" onclick="showPage('period')">经期记录</div>
+            <div class="page-nav-item" onclick="showPage('shake')">心情摇一摇</div>
+        </div>
+        <div class="page-nav-section">
+            <div class="page-nav-section-title">管理页面</div>
+            <div class="page-nav-item" onclick="showPage('points-manage')">积分管理</div>
+            <div class="page-nav-item" onclick="showPage('order-manage')">点餐管理</div>
+            <div class="page-nav-item" onclick="showPage('anniversary-manage')">纪念日管理</div>
+            <div class="page-nav-item" onclick="showPage('period-manage')">经期管理</div>
+            <div class="page-nav-item" onclick="showPage('shake-manage')">摇一摇管理</div>
+        </div>
+    </div>
+
+    <div class="phone-frame">
+        <!-- 登录页 -->
+        <div class="page active" id="login">
+            <div class="login-page">
+                <div class="login-decoration">💝</div>
+                <div class="login-logo">💕</div>
+                <div class="login-title">情侣点餐积分</div>
+                <div class="login-subtitle">记录美好时光，共享甜蜜积分</div>
+                <input type="text" class="login-input" placeholder="请输入账号">
+                <input type="password" class="login-input" placeholder="请输入密码">
+                <button class="login-btn" onclick="showPage('home')">登录</button>
+                <div class="login-tips">预设账号：admin/123456 或 user/123456</div>
+            </div>
+        </div>
+
+        <!-- 首页 -->
+        <div class="page" id="home">
+            <div class="status-bar">
+                <span>9:41</span>
+                <span>📶 🔋</span>
+            </div>
+            <div class="home-header">
+                <div class="couple-info">
+                    <div class="avatar">👨</div>
+                    <div class="heart">💖</div>
+                    <div class="avatar">👩</div>
+                </div>
+                <div class="points-card">
+                    <div class="points-value">2,580</div>
+                    <div class="points-label">当前积分</div>
+                </div>
+            </div>
+            <div class="quick-actions">
+                <div class="action-item" onclick="showPage('order')">
+                    <div class="action-icon" style="background: linear-gradient(135deg, #ff6b9d 0%, #ff8a65 100%);">🍴</div>
+                    <div class="action-label">点餐</div>
+                </div>
+                <div class="action-item" onclick="showPage('points')">
+                    <div class="action-icon" style="background: linear-gradient(135deg, #07c160 0%, #95ec69 100%);">📊</div>
+                    <div class="action-label">积分记录</div>
+                </div>
+                <div class="action-item" onclick="showPage('exchange')">
+                    <div class="action-icon" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">🎁</div>
+                    <div class="action-label">积分兑换</div>
+                </div>
+                <div class="action-item" onclick="showPage('shake')">
+                    <div class="action-icon" style="background: linear-gradient(135deg, #fecfef 0%, #ff9a9e 100%);">🎲</div>
+                    <div class="action-label">摇一摇</div>
+                </div>
+            </div>
+            <div class="recent-activity">
+                <div class="section-title">最近活动</div>
+                <div class="activity-item">
+                    <div class="activity-info">
+                        <div class="activity-icon" style="background: #ff6b9d;">🍔</div>
+                        <div class="activity-text">
+                            <h4>点餐 - 汉堡套餐</h4>
+                            <p>今天 12:30</p>
+                        </div>
+                    </div>
+                    <div class="activity-points earn">+50</div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-info">
+                        <div class="activity-icon" style="background: #07c160;">✅</div>
+                        <div class="activity-text">
+                            <h4>每日签到</h4>
+                            <p>今天 09:00</p>
+                        </div>
+                    </div>
+                    <div class="activity-points earn">+10</div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-info">
+                        <div class="activity-icon" style="background: #ff8a65;">🎁</div>
+                        <div class="activity-text">
+                            <h4>兑换 - 电影票</h4>
+                            <p>昨天 20:15</p>
+                        </div>
+                    </div>
+                    <div class="activity-points spend">-200</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 点餐页 -->
+        <div class="page" id="order">
+            <div class="status-bar">
+                <span>9:41</span>
+                <span>📶 🔋</span>
+            </div>
+            <div class="page-header">点餐</div>
+            <div class="category-tabs">
+                <div class="category-tab active">全部</div>
+                <div class="category-tab">主食</div>
+                <div class="category-tab">饮料</div>
+                <div class="category-tab">甜点</div>
+                <div class="category-tab">小吃</div>
+            </div>
+            <div class="food-list">
+                <div class="food-item">
+                    <div class="food-image">🍔</div>
+                    <div class="food-info">
+                        <div class="food-name">经典汉堡</div>
+                        <div class="food-desc">美味多汁的牛肉汉堡</div>
+                        <div class="food-footer">
+                            <div class="food-price">¥25</div>
+                            <div class="food-points">+50积分</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="food-item">
+                    <div class="food-image">🍕</div>
+                    <div class="food-info">
+                        <div class="food-name">意式披萨</div>
+                        <div class="food-desc">芝士浓郁的披萨</div>
+                        <div class="food-footer">
+                            <div class="food-price">¥35</div>
+                            <div class="food-points">+70积分</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="food-item">
+                    <div class="food-image">🍜</div>
+                    <div class="food-info">
+                        <div class="food-name">牛肉拉面</div>
+                        <div class="food-desc">汤浓面劲道</div>
+                        <div class="food-footer">
+                            <div class="food-price">¥20</div>
+                            <div class="food-points">+40积分</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="food-item">
+                    <div class="food-image">🍣</div>
+                    <div class="food-info">
+                        <div class="food-name">日式寿司</div>
+                        <div class="food-desc">新鲜海鲜寿司</div>
+                        <div class="food-footer">
+                            <div class="food-price">¥45</div>
+                            <div class="food-points">+90积分</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 积分记录页 -->
+        <div class="page" id="points">
+            <div class="status-bar">
+                <span>9:41</span>
+                <span>📶 🔋</span>
+            </div>
+            <div class="page-header">积分记录</div>
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-value">2,580</div>
+                    <div class="stat-label">当前积分</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">5,200</div>
+                    <div class="stat-label">累计获取</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">2,620</div>
+                    <div class="stat-label">累计消费</div>
+                </div>
+            </div>
+            <div class="filter-tabs">
+                <div class="filter-tab active">全部</div>
+                <div class="filter-tab">获取</div>
+                <div class="filter-tab">消费</div>
+            </div>
+            <div class="records-list">
+                <div class="activity-item">
+                    <div class="activity-info">
+                        <div class="activity-icon" style="background: #ff6b9d;">🍔</div>
+                        <div class="activity-text">
+                            <h4>点餐 - 汉堡套餐</h4>
+                            <p>今天 12:30</p>
+                        </div>
+                    </div>
+                    <div class="activity-points earn">+50</div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-info">
+                        <div class="activity-icon" style="background: #07c160;">✅</div>
+                        <div class="activity-text">
+                            <h4>每日签到</h4>
+                            <p>今天 09:00</p>
+                        </div>
+                    </div>
+                    <div class="activity-points earn">+10</div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-info">
+                        <div class="activity-icon" style="background: #ff8a65;">🎁</div>
+                        <div class="activity-text">
+                            <h4>兑换 - 电影票</h4>
+                            <p>昨天 20:15</p>
+                        </div>
+                    </div>
+                    <div class="activity-points spend">-200</div>
+                </div>
+                <div class="activity-item">
+                    <div class="activity-info">
+                        <div class="activity-icon" style="background: #ff6b9d;">🍕</div>
+                        <div class="activity-text">
+                            <h4>点餐 - 意式披萨</h4>
+                            <p>昨天 18:00</p>
+                        </div>
+                    </div>
+                    <div class="activity-points earn">+70</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 积分兑换页 -->
+        <div class="page" id="exchange">
+            <div class="status-bar">
+                <span>9:41</span>
+                <span>📶 🔋</span>
+            </div>
+            <div class="page-header">积分兑换</div>
+            <div class="exchange-list">
+                <div class="exchange-item">
+                    <div class="exchange-image">🎬</div>
+                    <div class="exchange-info">
+                        <div class="exchange-name">电影票</div>
+                        <div class="exchange-stock">库存: 50</div>
+                        <div class="exchange-points">200积分</div>
+                    </div>
+                </div>
+                <div class="exchange-item">
+                    <div class="exchange-image">☕</div>
+                    <div class="exchange-info">
+                        <div class="exchange-name">咖啡券</div>
+                        <div class="exchange-stock">库存: 30</div>
+                        <div class="exchange-points">100积分</div>
+                    </div>
+                </div>
+                <div class="exchange-item">
+                    <div class="exchange-image">🌹</div>
+                    <div class="exchange-info">
+                        <div class="exchange-name">玫瑰花束</div>
+                        <div class="exchange-stock">库存: 20</div>
+                        <div class="exchange-points">300积分</div>
+                    </div>
+                </div>
+                <div class="exchange-item">
+                    <div class="exchange-image">🍫</div>
+                    <div class="exchange-info">
+                        <div class="exchange-name">巧克力礼盒</div>
+                        <div class="exchange-stock">库存: 25</div>
+                        <div class="exchange-points">150积分</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 个人中心页 -->
+        <div class="page" id="profile">
+            <div class="status-bar">
+                <span>9:41</span>
+                <span>📶 🔋</span>
+            </div>
+            <div class="profile-header">
+                <div class="profile-avatar">👨</div>
+                <div class="profile-name">小明</div>
+                <div class="profile-role">管理员</div>
+                <div class="profile-stats">
+                    <div class="profile-stat">
+                        <div class="profile-stat-value">2,580</div>
+                        <div class="profile-stat-label">积分</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-value">45</div>
+                        <div class="profile-stat-label">点餐次数</div>
+                    </div>
+                    <div class="profile-stat">
+                        <div class="profile-stat-value">12</div>
+                        <div class="profile-stat-label">兑换次数</div>
+                    </div>
+                </div>
+            </div>
+            <div class="manage-shortcuts" style="padding: 15px;">
+                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; padding: 15px; color: #fff; margin-bottom: 15px;">
+                    <div style="font-size: 16px; font-weight: bold; margin-bottom: 10px;">🔧 管理中心</div>
+                    <div style="display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;">
+                        <div style="text-align: center; cursor: pointer;" onclick="showPage('points-manage')">
+                            <div style="font-size: 24px; margin-bottom: 5px;">📊</div>
+                            <div style="font-size: 10px;">积分</div>
+                        </div>
+                        <div style="text-align: center; cursor: pointer;" onclick="showPage('order-manage')">
+                            <div style="font-size: 24px; margin-bottom: 5px;">🍴</div>
+                            <div style="font-size: 10px;">点餐</div>
+                        </div>
+                        <div style="text-align: center; cursor: pointer;" onclick="showPage('anniversary-manage')">
+                            <div style="font-size: 24px; margin-bottom: 5px;">📅</div>
+                            <div style="font-size: 10px;">纪念日</div>
+                        </div>
+                        <div style="text-align: center; cursor: pointer;" onclick="showPage('period-manage')">
+                            <div style="font-size: 24px; margin-bottom: 5px;">🌸</div>
+                            <div style="font-size: 10px;">经期</div>
+                        </div>
+                        <div style="text-align: center; cursor: pointer;" onclick="showPage('shake-manage')">
+                            <div style="font-size: 24px; margin-bottom: 5px;">🎲</div>
+                            <div style="font-size: 10px;">摇一摇</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="menu-list">
+                <div class="menu-item">
+                    <div class="menu-item-left">
+                        <div class="menu-icon" style="background: linear-gradient(135deg, #ff6b9d 0%, #ff8a65 100%);">📋</div>
+                        <div class="menu-text">订单历史</div>
+                    </div>
+                    <div class="menu-arrow">›</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-left">
+                        <div class="menu-icon" style="background: linear-gradient(135deg, #07c160 0%, #95ec69 100%);">🔐</div>
+                        <div class="menu-text">修改密码</div>
+                    </div>
+                    <div class="menu-arrow">›</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-left">
+                        <div class="menu-icon" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);">⚙️</div>
+                        <div class="menu-text">设置</div>
+                    </div>
+                    <div class="menu-arrow">›</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-left">
+                        <div class="menu-icon" style="background: linear-gradient(135deg, #fecfef 0%, #ff9a9e 100%);">❓</div>
+                        <div class="menu-text">帮助与反馈</div>
+                    </div>
+                    <div class="menu-arrow">›</div>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-left">
+                        <div class="menu-icon" style="background: linear-gradient(135deg, #999 0%, #666 100%);">🚪</div>
+                        <div class="menu-text">退出登录</div>
+                    </div>
+                    <div class="menu-arrow">›</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 签到页 -->
+        <div class="page" id="checkin">
+            <div class="status-bar">
+                <span>9:41</span>
+                <span>📶 🔋</span>
+            </div>
+            <div class="checkin-page">
+                <div class="checkin-stats">
+                    <div class="checkin-stat">
+                        <div class="checkin-stat-value">25</div>
+                        <div class="checkin-stat-label">本月签到</div>
+                    </div>
+                    <div class="checkin-stat">
+                        <div class="checkin-stat-value">7</div>
+                        <div class="checkin-stat-label">连续签到</div>
+                    </div>
+                    <div class="checkin-stat">
+                        <div class="checkin-stat-value">+10</div>
+                        <div class="checkin-stat-label">今日积分</div>
+                    </div>
+                </div>
+
+                <div class="shake-container">
+                    <div class="shake-character" id="shakeCharacter" onclick="doCheckin()">🙏</div>
+                    <div class="checkin-tip" id="checkinTip">点击小人摇签</div>
+                    <button class="checkin-btn" id="checkinBtn" onclick="doCheckin()">🎲 摇签签到</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 签到奖励弹窗 -->
+        <div class="reward-popup" id="rewardPopup">
+            <div class="reward-content">
+                <div class="reward-icon" id="rewardIcon">🎁</div>
+                <div class="reward-type" id="rewardType">恭喜获得</div>
+                <div class="reward-text" id="rewardText">奖励内容</div>
+                <div class="reward-subtext" id="rewardSubtext">已自动添加到账户</div>
+                <button class="reward-close" onclick="closeReward()">收下奖励</button>
+            </div>
+        </div>
+
+        <!-- 纪念日页 -->
+        <div class="page" id="anniversary">
+            <div class="status-bar">
+                <span>9:41</span>
+                <span>📶 🔋</span>
+            </div>
+            <div class="page-header">纪念日</div>
+            <div class="anniversary-list">
+                <div class="anniversary-item">
+                    <div class="anniversary-header">
+                        <div class="anniversary-name">恋爱纪念日</div>
+                        <div class="anniversary-type important">重要</div>
+                    </div>
+                    <div class="anniversary-date">2023-05-20</div>
+                    <div class="anniversary-countdown">还有 145 天</div>
+                </div>
+                <div class="anniversary-item">
+                    <div class="anniversary-header">
+                        <div class="anniversary-name">第一次约会</div>
+                        <div class="anniversary-type normal">普通</div>
+                    </div>
+                    <div class="anniversary-date">2023-04-15</div>
+                    <div class="anniversary-countdown">还有 110 天</div>
+                </div>
+                <div class="anniversary-item">
+                    <div class="anniversary-header">
+                        <div class="anniversary-name">第一次旅行</div>
+                        <div class="anniversary-type normal">普通</div>
+                    </div>
+                    <div class="anniversary-date">2023-10-01</div>
+                    <div class="anniversary-countdown">还有 279 天</div>
+                </div>
+            </div>
+            <button class="add-btn">+</button>
+        </div>
+
+        <!-- 经期记录页 -->
+        <div class="page" id="period">
+            <div class="status-bar">
+                <span>9:41</span>
+                <span>📶 🔋</span>
+            </div>
+            <div class="page-header">经期记录</div>
+            <div class="period-stats">
+                <div class="period-stat-item">
+                    <span class="period-stat-label">平均周期</span>
+                    <span class="period-stat-value">28 天</span>
+                </div>
+                <div class="period-stat-item">
+                    <span class="period-stat-label">经期时长</span>
+                    <span class="period-stat-value">5 天</span>
+                </div>
+                <div class="period-stat-item">
+                    <span class="period-stat-label">距离下次</span>
+                    <span class="period-stat-value" style="color: #ff6b9d;">12 天</span>
+                </div>
+            </div>
+            <div class="period-calendar">
+                <div class="calendar-grid">
+                    <div class="calendar-day-label">日</div>
+                    <div class="calendar-day-label">一</div>
+                    <div class="calendar-day-label">二</div>
+                    <div class="calendar-day-label">三</div>
+                    <div class="calendar-day-label">四</div>
+                    <div class="calendar-day-label">五</div>
+                    <div class="calendar-day-label">六</div>
+                    <div class="calendar-day empty"></div>
+                    <div class="calendar-day">1</div>
+                    <div class="calendar-day">2</div>
+                    <div class="calendar-day">3</div>
+                    <div class="calendar-day">4</div>
+                    <div class="calendar-day">5</div>
+                    <div class="calendar-day">6</div>
+                    <div class="calendar-day">7</div>
+                    <div class="calendar-day">8</div>
+                    <div class="calendar-day">9</div>
+                    <div class="calendar-day">10</div>
+                    <div class="calendar-day">11</div>
+                    <div class="calendar-day signed">12</div>
+                    <div class="calendar-day signed">13</div>
+                    <div class="calendar-day signed">14</div>
+                    <div class="calendar-day signed">15</div>
+                    <div class="calendar-day signed">16</div>
+                    <div class="calendar-day">17</div>
+                    <div class="calendar-day">18</div>
+                    <div class="calendar-day">19</div>
+                    <div class="calendar-day">20</div>
+                    <div class="calendar-day">21</div>
+                    <div class="calendar-day">22</div>
+                    <div class="calendar-day">23</div>
+                    <div class="calendar-day">24</div>
+                    <div class="calendar-day">25</div>
+                    <div class="calendar-day today">26</div>
+                    <div class="calendar-day">27</div>
+                    <div class="calendar-day">28</div>
+                    <div class="calendar-day">29</div>
+                    <div class="calendar-day">30</div>
+                    <div class="calendar-day">31</div>
+                </div>
+            </div>
+            <div class="period-tips">
+                <div class="period-tips-title">💝 贴心提醒</div>
+                <div class="period-tips-content">
+                    距离下次经期还有 12 天，记得提前准备哦~ 注意保暖，少吃生冷食物。
+                </div>
+            </div>
+        </div>
+
+        <!-- 心情摇一摇页 -->
+        <div class="page" id="shake">
+            <div class="status-bar">
+                <span>9:41</span>
+                <span>📶 🔋</span>
+            </div>
+            <div class="shake-page">
+                <div class="shake-title">心情摇一摇</div>
+                <div class="shake-subtitle">选择心情和时间，为你推荐美食</div>
+
+                <div class="mood-section">
+                    <div class="mood-label">今天的心情是？</div>
+                    <div class="mood-options">
+                        <div class="mood-option" onclick="selectMood(this, 'happy')">
+                            <div class="mood-option-icon">😊</div>
+                            <div class="mood-option-text">开心</div>
+                        </div>
+                        <div class="mood-option" onclick="selectMood(this, 'tired')">
+                            <div class="mood-option-icon">😴</div>
+                            <div class="mood-option-text">疲惫</div>
+                        </div>
+                        <div class="mood-option" onclick="selectMood(this, 'angry')">
+                            <div class="mood-option-icon">😤</div>
+                            <div class="mood-option-text">生气</div>
+                        </div>
+                        <div class="mood-option" onclick="selectMood(this, 'sad')">
+                            <div class="mood-option-icon">😢</div>
+                            <div class="mood-option-text">难过</div>
+                        </div>
+                        <div class="mood-option" onclick="selectMood(this, 'hungry')">
+                            <div class="mood-option-icon">😋</div>
+                            <div class="mood-option-text">饿饿</div>
+                        </div>
+                        <div class="mood-option" onclick="selectMood(this, 'love')">
+                            <div class="mood-option-icon">😍</div>
+                            <div class="mood-option-text">甜蜜</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="time-section">
+                    <div class="time-label">现在是什么时候？</div>
+                    <div class="time-options">
+                        <div class="time-option" onclick="selectTime(this, 'breakfast')">🌅 早饭</div>
+                        <div class="time-option" onclick="selectTime(this, 'lunch')">☀️ 中饭</div>
+                        <div class="time-option" onclick="selectTime(this, 'afternoon')">☕ 下午茶</div>
+                        <div class="time-option" onclick="selectTime(this, 'dinner')">🌙 晚饭</div>
+                        <div class="time-option" onclick="selectTime(this, 'latenight')">🌃 宵夜</div>
+                    </div>
+                </div>
+
+                <button class="shake-btn" onclick="shake()" id="shakeBtn" disabled>🎲 摇一摇</button>
+                <button class="shake-btn" onclick="resetShake()" id="resetBtn" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: none;">🔄 重新选择</button>
+
+                <div class="shake-result" id="shakeResult">
+                    <div class="result-header">
+                        <div class="result-mood" id="resultMood">😊</div>
+                        <div class="result-text" id="resultText">为你推荐</div>
+                    </div>
+                    <div class="result-cards" id="resultCards">
+                        <!-- 推荐结果将在这里显示 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 积分管理页 -->
+        <div class="page" id="points-manage">
+            <div class="status-bar">
+                <span>9:41</span>
+                <span>📶 🔋</span>
+            </div>
+            <div class="manage-header">
+                <span class="manage-back" onclick="showPage('profile')">‹</span>
+                <span>积分管理</span>
+                <span class="manage-add">+</span>
+            </div>
+            <div class="manage-stats">
+                <div class="manage-stat">
+                    <div class="manage-stat-value">2,580</div>
+                    <div class="manage-stat-label">当前积分</div>
+                </div>
+                <div class="manage-stat">
+                    <div class="manage-stat-value">5,200</div>
+                    <div class="manage-stat-label">累计获取</div>
+                </div>
+                <div class="manage-stat">
+                    <div class="manage-stat-value">2,620</div>
+                    <div class="manage-stat-label">累计消费</div>
+                </div>
+            </div>
+            <div class="points-manage-tabs">
+                <div class="points-manage-tab active">待审批</div>
+                <div class="points-manage-tab">已通过</div>
+                <div class="points-manage-tab">已拒绝</div>
+            </div>
+            <div class="manage-list">
+                <div class="points-manage-approval">
+                    <div class="approval-header">
+                        <div class="approval-title">积分申请 - 特殊奖励</div>
+                        <div class="approval-points">+100</div>
+                    </div>
+                    <div class="approval-detail">申请人：小明 | 时间：2025-12-26 10:30</div>
+                    <div class="approval-detail">说明：完成连续签到7天奖励</div>
+                    <div class="approval-actions">
+                        <button class="approval-btn approval-btn-approve">通过</button>
+                        <button class="approval-btn approval-btn-reject">拒绝</button>
+                    </div>
+                </div>
+                <div class="points-manage-approval">
+                    <div class="approval-header">
+                        <div class="approval-title">积分申请 - 活动奖励</div>
+                        <div class="approval-points">+50</div>
+                    </div>
+                    <div class="approval-detail">申请人：小红 | 时间：2025-12-25 15:20</div>
+                    <div class="approval-detail">说明：参与情侣活动获得</div>
+                    <div class="approval-actions">
+                        <button class="approval-btn approval-btn-approve">通过</button>
+                        <button class="approval-btn approval-btn-reject">拒绝</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 点餐管理页 -->
+        <div class="page" id="order-manage">
+            <div class="status-bar">
+                <span>9:41</span>
+                <span>📶 🔋</span>
+            </div>
+            <div class="manage-header">
+                <span class="manage-back" onclick="showPage('profile')">‹</span>
+                <span>点餐管理</span>
+                <span class="manage-add">+</span>
+            </div>
+            <div class="manage-stats">
+                <div class="manage-stat">
+                    <div class="manage-stat-value">15</div>
+                    <div class="manage-stat-label">餐品总数</div>
+                </div>
+                <div class="manage-stat">
+                    <div class="manage-stat-value">12</div>
+                    <div class="manage-stat-label">在售</div>
+                </div>
+                <div class="manage-stat">
+                    <div class="manage-stat-value">3</div>
+                    <div class="manage-stat-label">已下架</div>
+                </div>
+            </div>
+            <div class="manage-list">
+                <div class="food-manage-item">
+                    <div class="food-manage-image">🍔</div>
+                    <div class="food-manage-info">
+                        <div class="food-manage-name">经典汉堡</div>
+                        <div class="food-manage-detail">价格：¥25 | 积分：+50</div>
+                        <div class="food-manage-detail">分类：主食</div>
+                        <div class="food-manage-stats">
+                            <span class="food-manage-stat">销量：<span class="food-manage-stat-value">128</span></span>
+                            <span class="food-manage-stat">状态：<span class="food-manage-stat-value" style="color: #07c160;">在售</span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="food-manage-item">
+                    <div class="food-manage-image">🍕</div>
+                    <div class="food-manage-info">
+                        <div class="food-manage-name">意式披萨</div>
+                        <div class="food-manage-detail">价格：¥35 | 积分：+70</div>
+                        <div class="food-manage-detail">分类：主食</div>
+                        <div class="food-manage-stats">
+                            <span class="food-manage-stat">销量：<span class="food-manage-stat-value">95</span></span>
+                            <span class="food-manage-stat">状态：<span class="food-manage-stat-value" style="color: #07c160;">在售</span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="food-manage-item">
+                    <div class="food-manage-image">🍜</div>
+                    <div class="food-manage-info">
+                        <div class="food-manage-name">牛肉拉面</div>
+                        <div class="food-manage-detail">价格：¥20 | 积分：+40</div>
+                        <div class="food-manage-detail">分类：主食</div>
+                        <div class="food-manage-stats">
+                            <span class="food-manage-stat">销量：<span class="food-manage-stat-value">156</span></span>
+                            <span class="food-manage-stat">状态：<span class="food-manage-stat-value" style="color: #07c160;">在售</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 纪念日管理页 -->
+        <div class="page" id="anniversary-manage">
+            <div class="status-bar">
+                <span>9:41</span>
+                <span>📶 🔋</span>
+            </div>
+            <div class="manage-header">
+                <span class="manage-back" onclick="showPage('profile')">‹</span>
+                <span>纪念日管理</span>
+                <span class="manage-add">+</span>
+            </div>
+            <div class="manage-stats">
+                <div class="manage-stat">
+                    <div class="manage-stat-value">5</div>
+                    <div class="manage-stat-label">纪念日总数</div>
+                </div>
+                <div class="manage-stat">
+                    <div class="manage-stat-value">2</div>
+                    <div class="manage-stat-label">重要</div>
+                </div>
+                <div class="manage-stat">
+                    <div class="manage-stat-value">3</div>
+                    <div class="manage-stat-label">普通</div>
+                </div>
+            </div>
+            <div class="manage-list">
+                <div class="anniversary-manage-item">
+                    <div class="anniversary-manage-header">
+                        <div class="anniversary-manage-name">恋爱纪念日</div>
+                        <div class="manage-item-status active">重要</div>
+                    </div>
+                    <div class="anniversary-manage-date">日期：2023-05-20</div>
+                    <div class="anniversary-manage-countdown">还有 145 天</div>
+                    <div class="manage-item-actions">
+                        <button class="manage-btn manage-btn-edit">编辑</button>
+                        <button class="manage-btn manage-btn-delete">删除</button>
+                    </div>
+                </div>
+                <div class="anniversary-manage-item">
+                    <div class="anniversary-manage-header">
+                        <div class="anniversary-manage-name">第一次约会</div>
+                        <div class="manage-item-status inactive">普通</div>
+                    </div>
+                    <div class="anniversary-manage-date">日期：2023-04-15</div>
+                    <div class="anniversary-manage-countdown">还有 110 天</div>
+                    <div class="manage-item-actions">
+                        <button class="manage-btn manage-btn-edit">编辑</button>
+                        <button class="manage-btn manage-btn-delete">删除</button>
+                    </div>
+                </div>
+                <div class="anniversary-manage-item">
+                    <div class="anniversary-manage-header">
+                        <div class="anniversary-manage-name">第一次旅行</div>
+                        <div class="manage-item-status inactive">普通</div>
+                    </div>
+                    <div class="anniversary-manage-date">日期：2023-10-01</div>
+                    <div class="anniversary-manage-countdown">还有 279 天</div>
+                    <div class="manage-item-actions">
+                        <button class="manage-btn manage-btn-edit">编辑</button>
+                        <button class="manage-btn manage-btn-delete">删除</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 经期管理页 -->
+        <div class="page" id="period-manage">
+            <div class="status-bar">
+                <span>9:41</span>
+                <span>📶 🔋</span>
+            </div>
+            <div class="manage-header">
+                <span class="manage-back" onclick="showPage('profile')">‹</span>
+                <span>经期管理</span>
+                <span class="manage-add">+</span>
+            </div>
+            <div class="manage-stats">
+                <div class="manage-stat">
+                    <div class="manage-stat-value">2</div>
+                    <div class="manage-stat-label">记录人数</div>
+                </div>
+                <div class="manage-stat">
+                    <div class="manage-stat-value">28</div>
+                    <div class="manage-stat-label">平均周期</div>
+                </div>
+                <div class="manage-stat">
+                    <div class="manage-stat-value">5</div>
+                    <div class="manage-stat-label">平均经期</div>
+                </div>
+            </div>
+            <div class="manage-list">
+                <div class="period-manage-item">
+                    <div class="period-manage-header">
+                        <div class="period-manage-user">👩 小红</div>
+                        <div class="manage-item-status active">正常</div>
+                    </div>
+                    <div class="period-manage-cycle">周期：28天 | 经期：5天</div>
+                    <div class="period-manage-next">距离下次：12天</div>
+                    <div class="manage-item-actions">
+                        <button class="manage-btn manage-btn-edit">编辑</button>
+                        <button class="manage-btn manage-btn-delete">删除</button>
+                    </div>
+                </div>
+                <div class="period-manage-item">
+                    <div class="period-manage-header">
+                        <div class="period-manage-user">👩 小美</div>
+                        <div class="manage-item-status inactive">待记录</div>
+                    </div>
+                    <div class="period-manage-cycle">周期：30天 | 经期：6天</div>
+                    <div class="period-manage-next">距离下次：18天</div>
+                    <div class="manage-item-actions">
+                        <button class="manage-btn manage-btn-edit">编辑</button>
+                        <button class="manage-btn manage-btn-delete">删除</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 摇一摇管理页 -->
+        <div class="page" id="shake-manage">
+            <div class="status-bar">
+                <span>9:41</span>
+                <span>📶 🔋</span>
+            </div>
+            <div class="manage-header">
+                <span class="manage-back" onclick="showPage('profile')">‹</span>
+                <span>摇一摇管理</span>
+                <span class="manage-add">+</span>
+            </div>
+            <div class="manage-stats">
+                <div class="manage-stat">
+                    <div class="manage-stat-value">12</div>
+                    <div class="manage-stat-label">美食总数</div>
+                </div>
+                <div class="manage-stat">
+                    <div class="manage-stat-value">1,256</div>
+                    <div class="manage-stat-label">摇动次数</div>
+                </div>
+                <div class="manage-stat">
+                    <div class="manage-stat-value">85%</div>
+                    <div class="manage-stat-label">使用率</div>
+                </div>
+            </div>
+            <div class="shake-manage-list">
+                <div class="shake-manage-item">
+                    <div class="shake-manage-icon">🍔</div>
+                    <div class="shake-manage-info">
+                        <div class="shake-manage-name">经典汉堡</div>
+                        <div class="shake-manage-desc">美味多汁的牛肉汉堡</div>
+                    </div>
+                    <div class="manage-item-actions">
+                        <button class="manage-btn manage-btn-edit">编辑</button>
+                        <button class="manage-btn manage-btn-delete">删除</button>
+                    </div>
+                </div>
+                <div class="shake-manage-item">
+                    <div class="shake-manage-icon">🍕</div>
+                    <div class="shake-manage-info">
+                        <div class="shake-manage-name">意式披萨</div>
+                        <div class="shake-manage-desc">芝士浓郁的披萨</div>
+                    </div>
+                    <div class="manage-item-actions">
+                        <button class="manage-btn manage-btn-edit">编辑</button>
+                        <button class="manage-btn manage-btn-delete">删除</button>
+                    </div>
+                </div>
+                <div class="shake-manage-item">
+                    <div class="shake-manage-icon">🍜</div>
+                    <div class="shake-manage-info">
+                        <div class="shake-manage-name">牛肉拉面</div>
+                        <div class="shake-manage-desc">汤浓面劲道</div>
+                    </div>
+                    <div class="manage-item-actions">
+                        <button class="manage-btn manage-btn-edit">编辑</button>
+                        <button class="manage-btn manage-btn-delete">删除</button>
+                    </div>
+                </div>
+                <div class="shake-manage-item">
+                    <div class="shake-manage-icon">🍣</div>
+                    <div class="shake-manage-info">
+                        <div class="shake-manage-name">日式寿司</div>
+                        <div class="shake-manage-desc">新鲜海鲜寿司</div>
+                    </div>
+                    <div class="manage-item-actions">
+                        <button class="manage-btn manage-btn-edit">编辑</button>
+                        <button class="manage-btn manage-btn-delete">删除</button>
+                    </div>
+                </div>
+                <div class="shake-manage-item">
+                    <div class="shake-manage-icon">🍝</div>
+                    <div class="shake-manage-info">
+                        <div class="shake-manage-name">意大利面</div>
+                        <div class="shake-manage-desc">经典番茄肉酱意面</div>
+                    </div>
+                    <div class="manage-item-actions">
+                        <button class="manage-btn manage-btn-edit">编辑</button>
+                        <button class="manage-btn manage-btn-delete">删除</button>
+                    </div>
+                </div>
+                <div class="shake-manage-item">
+                    <div class="shake-manage-icon">🍱</div>
+                    <div class="shake-manage-info">
+                        <div class="shake-manage-name">日式便当</div>
+                        <div class="shake-manage-desc">营养均衡的便当</div>
+                    </div>
+                    <div class="manage-item-actions">
+                        <button class="manage-btn manage-btn-edit">编辑</button>
+                        <button class="manage-btn manage-btn-delete">删除</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 底部导航栏 -->
+        <div class="tab-bar" id="tabBar" style="display: none;">
+            <div class="tab-item active" onclick="showPage('home')">
+                <div class="tab-icon">🏠</div>
+                <div>首页</div>
+            </div>
+            <div class="tab-item" onclick="showPage('order')">
+                <div class="tab-icon">🍴</div>
+                <div>点餐</div>
+            </div>
+            <div class="tab-item" onclick="showPage('points')">
+                <div class="tab-icon">📊</div>
+                <div>积分</div>
+            </div>
+            <div class="tab-item" onclick="showPage('profile')">
+                <div class="tab-icon">👤</div>
+                <div>我的</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // 隐藏所有页面
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // 显示目标页面
+            document.getElementById(pageId).classList.add('active');
+
+            // 更新导航栏状态
+            document.querySelectorAll('.page-nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            if (event && event.target) {
+                event.target.classList.add('active');
+            }
+
+            // 显示/隐藏底部导航栏
+            const tabBar = document.getElementById('tabBar');
+            const managePages = ['points-manage', 'order-manage', 'anniversary-manage', 'period-manage', 'shake-manage'];
+            
+            if (pageId === 'login' || managePages.includes(pageId)) {
+                tabBar.style.display = 'none';
+            } else {
+                tabBar.style.display = 'flex';
+            }
+
+            // 更新底部导航栏激活状态
+            document.querySelectorAll('.tab-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            const tabMap = {
+                'home': 0,
+                'order': 1,
+                'points': 2,
+                'profile': 3
+            };
+            if (tabMap[pageId] !== undefined) {
+                document.querySelectorAll('.tab-item')[tabMap[pageId]].classList.add('active');
+            }
+        }
+
+        let selectedMood = null;
+        let selectedTime = null;
+
+        function selectMood(element, mood) {
+            document.querySelectorAll('.mood-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            element.classList.add('active');
+            selectedMood = mood;
+            checkSelection();
+        }
+
+        function selectTime(element, time) {
+            document.querySelectorAll('.time-option').forEach(option => {
+                option.classList.remove('active');
+            });
+            element.classList.add('active');
+            selectedTime = time;
+            checkSelection();
+        }
+
+        function checkSelection() {
+            const shakeBtn = document.getElementById('shakeBtn');
+            if (selectedMood && selectedTime) {
+                shakeBtn.disabled = false;
+            } else {
+                shakeBtn.disabled = true;
+            }
+        }
+
+        function shake() {
+            if (!selectedMood || !selectedTime) {
+                alert('请先选择心情和时间');
+                return;
+            }
+
+            const moodTexts = {
+                'happy': '😊 开心',
+                'tired': '😴 疲惫',
+                'angry': '😤 生气',
+                'sad': '😢 难过',
+                'hungry': '😋 饿饿',
+                'love': '😍 甜蜜'
+            };
+
+            const timeFoods = {
+                'breakfast': [
+                    { icon: '🥐', name: '牛角包', desc: '酥脆香甜，搭配咖啡' },
+                    { icon: '🥪', name: '三明治', desc: '营养均衡，简单美味' },
+                    { icon: '🥣', name: '燕麦粥', desc: '温暖养胃，健康选择' },
+                    { icon: '🍳', name: '煎蛋吐司', desc: '经典早餐，能量满满' },
+                    { icon: '🥤', name: '豆浆油条', desc: '传统搭配，暖心暖胃' }
+                ],
+                'lunch': [
+                    { icon: '🍚', name: '盖浇饭', desc: '下饭神器，饱腹感强' },
+                    { icon: '🍜', name: '牛肉拉面', desc: '汤浓面劲道，回味无穷' },
+                    { icon: '🍱', name: '日式便当', desc: '营养均衡，颜值在线' },
+                    { icon: '🥗', name: '沙拉套餐', desc: '清爽健康，减脂首选' },
+                    { icon: '🍛', name: '咖喱饭', desc: '浓郁香辣，开胃下饭' }
+                ],
+                'afternoon': [
+                    { icon: '☕', name: '拿铁咖啡', desc: '香醇浓郁，提神醒脑' },
+                    { icon: '🧁', name: '纸杯蛋糕', desc: '甜蜜小确幸，治愈心情' },
+                    { icon: '🍩', name: '甜甜圈', desc: '松软香甜，快乐加倍' },
+                    { icon: '🥤', name: '奶茶', desc: '奶香浓郁，快乐源泉' },
+                    { icon: '🍪', name: '曲奇饼干', desc: '酥脆可口，配茶最佳' }
+                ],
+                'dinner': [
+                    { icon: '🍲', name: '火锅', desc: '热辣过瘾，聚餐首选' },
+                    { icon: '🍕', name: '意式披萨', desc: '芝士浓郁，浪漫之选' },
+                    { icon: '🍔', name: '汉堡套餐', desc: '经典美味，满足感强' },
+                    { icon: '🍣', name: '日式寿司', desc: '新鲜精致，品质之选' },
+                    { icon: '🥘', name: '炖菜', desc: '温暖家常，营养丰富' }
+                ],
+                'latenight': [
+                    { icon: '🍜', name: '泡面', desc: '简单方便，深夜慰藉' },
+                    { icon: '🍢', name: '烧烤串', desc: '香辣过瘾，夜宵必备' },
+                    { icon: '🥟', name: '饺子', desc: '热气腾腾，暖心暖胃' },
+                    { icon: '🍦', name: '冰淇淋', desc: '清凉解腻，甜蜜暴击' },
+                    { icon: '🍿', name: '爆米花', desc: '酥脆可口，追剧必备' }
+                ]
+            };
+
+            const moodRecommendations = {
+                'happy': '开心的时候，享受美食吧！',
+                'tired': '累了就吃点好的，补充能量~',
+                'angry': '吃点好吃的，消消气！',
+                'sad': '美食治愈一切不开心~',
+                'hungry': '饿饿！快吃点东西吧！',
+                'love': '甜蜜时刻，和TA一起分享美食吧！'
+            };
+
+            const foods = timeFoods[selectedTime];
+            const shuffled = foods.sort(() => 0.5 - Math.random());
+            const selectedFoods = shuffled.slice(0, 5);
+
+            document.getElementById('resultMood').textContent = moodTexts[selectedMood];
+            document.getElementById('resultText').textContent = moodRecommendations[selectedMood];
+
+            const resultCards = document.getElementById('resultCards');
+            resultCards.innerHTML = '';
+
+            const timeTags = {
+                'breakfast': '早饭',
+                'lunch': '中饭',
+                'afternoon': '下午茶',
+                'dinner': '晚饭',
+                'latenight': '宵夜'
+            };
+
+            selectedFoods.forEach((food, index) => {
+                const card = document.createElement('div');
+                card.className = 'result-card';
+                card.style.animationDelay = `${index * 0.1}s`;
+                card.innerHTML = `
+                    <div class="result-card-icon">${food.icon}</div>
+                    <div class="result-card-info">
+                        <div class="result-card-name">${food.name}</div>
+                        <div class="result-card-desc">${food.desc}</div>
+                    </div>
+                    <div class="result-card-tag ${selectedTime}">${timeTags[selectedTime]}</div>
+                `;
+                resultCards.appendChild(card);
+            });
+
+            document.getElementById('shakeResult').classList.add('show');
+
+            document.getElementById('shakeBtn').style.display = 'none';
+            document.getElementById('resetBtn').style.display = 'block';
+        }
+
+        function resetShake() {
+            selectedMood = null;
+            selectedTime = null;
+
+            document.querySelectorAll('.mood-option').forEach(option => {
+                option.classList.remove('active');
+            });
+
+            document.querySelectorAll('.time-option').forEach(option => {
+                option.classList.remove('active');
+            });
+
+            document.getElementById('shakeResult').classList.remove('show');
+            document.getElementById('shakeBtn').style.display = 'block';
+            document.getElementById('resetBtn').style.display = 'none';
+            document.getElementById('shakeBtn').disabled = true;
+        }
+
+        let hasCheckedIn = false;
+
+        function doCheckin() {
+            if (hasCheckedIn) {
+                alert('今天已经签到过啦~');
+                return;
+            }
+
+            const character = document.getElementById('shakeCharacter');
+            const btn = document.getElementById('checkinBtn');
+            const tip = document.getElementById('checkinTip');
+
+            // 添加摇签动画
+            character.classList.add('shaking');
+            btn.disabled = true;
+            tip.textContent = '摇签中...';
+
+            // 模拟摇签延迟
+            setTimeout(() => {
+                character.classList.remove('shaking');
+                hasCheckedIn = true;
+
+                // 随机选择奖励类型
+                const rewards = [
+                    {
+                        type: '安慰话',
+                        icon: '💪',
+                        texts: [
+                            '今天辛苦了，好好休息~',
+                            '别太累着自己，抱抱~',
+                            '你已经很棒了，别太苛责自己',
+                            '休息是为了走更远的路',
+                            '今天的你也很努力呢~'
+                        ],
+                        subtext: '愿明天会更好'
+                    },
+                    {
+                        type: '情话',
+                        icon: '💕',
+                        texts: [
+                            '你是我遇见最美的风景',
+                            '有你的日子，每天都像情人节',
+                            '想和你一起慢慢变老',
+                            '你是我的小确幸',
+                            '遇见你是我最大的幸运'
+                        ],
+                        subtext: '爱你的每一天'
+                    },
+                    {
+                        type: '积分奖励',
+                        icon: '💎',
+                        texts: [
+                            '获得 20 积分',
+                            '获得 30 积分',
+                            '获得 50 积分',
+                            '获得 15 积分',
+                            '获得 25 积分'
+                        ],
+                        subtext: '已自动添加到账户'
+                    },
+                    {
+                        type: '免费菜品券',
+                        icon: '🎫',
+                        texts: [
+                            '免费小菜：凉拌黄瓜',
+                            '免费小菜：酸辣土豆丝',
+                            '免费小菜：拍黄瓜',
+                            '免费小菜：凉拌木耳',
+                            '免费小菜：糖拌西红柿'
+                        ],
+                        subtext: '下次点餐自动使用'
+                    }
+                ];
+
+                const randomReward = rewards[Math.floor(Math.random() * rewards.length)];
+                const randomText = randomReward.texts[Math.floor(Math.random() * randomReward.texts.length)];
+
+                // 显示奖励弹窗
+                document.getElementById('rewardIcon').textContent = randomReward.icon;
+                document.getElementById('rewardType').textContent = randomReward.type;
+                document.getElementById('rewardText').textContent = randomText;
+                document.getElementById('rewardSubtext').textContent = randomReward.subtext;
+                document.getElementById('rewardPopup').classList.add('show');
+
+                // 更新界面
+                btn.textContent = '✅ 已签到';
+                tip.textContent = '明天再来吧~';
+                btn.disabled = true;
+
+                }, 2000);
+        }
+
+        function closeReward() {
+            document.getElementById('rewardPopup').classList.remove('show');
+        }
+    </script>
+</body>
+</html>

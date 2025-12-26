@@ -41,6 +41,14 @@
   "mp-toutiao": {
     "usingComponents": true
   },
+  "h5": {
+    "title": "情侣点餐积分",
+    "template": "index.html",
+    "router": {
+      "mode": "hash",
+      "base": "./"
+    }
+  },
   "uniStatistics": {
     "enable": false
   },

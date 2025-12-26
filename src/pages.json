@@ -11,6 +11,12 @@
       "style": {
         "navigationBarTitleText": "Hello"
       }
+    },
+    {
+      "path": "pages/exercise/exercise",
+      "style": {
+        "navigationBarTitleText": "运动陪伴"
+      }
     }
   ],
   "globalStyle": {
